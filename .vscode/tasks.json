@@ -25,6 +25,35 @@
             },
             "detail": "Задача создана отладчиком."
         },
+        {
+            "type": "cppbuild",
+            "label": "Build Release (Size Optimized)",
+            "command": "g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}_release.exe", // Имя файла будет с суффиксом _release
+                "-mwindows",        // Убирает консоль
+                "-lgdi32",          // Библиотека графики
+                "-Os",              // Оптимизация по размеру кода
+                "-s",               // Strip: удаляет таблицу символов и отладку (резко уменьшает вес)
+                "-ffunction-sections", // Разделяет функции для умной линковки
+                "-fdata-sections",     // Разделяет данные
+                "-Wl,--gc-sections"    // Удаляет неиспользуемые куски кода
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "detail": "Сборка релизной версии с оптимизацией размера."
+        }
     ],
     "version": "2.0.0"
 }
